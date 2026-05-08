@@ -1,0 +1,6 @@
+/* Reset global — remove estilos padrão do navegador */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}

@@ -1,0 +1,260 @@
+/* ==================================================
+   App.css — Estilos da aplicação
+   Escrito em CSS puro (Vanilla CSS), sem frameworks
+   ================================================== */
+
+/* Importa a fonte Inter do Google Fonts */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+
+/* ---- RESET E BASE ---- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box; /* inclui padding/border no tamanho do elemento */
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  background: #0f0f1a;  /* fundo escuro azulado */
+  color: #e2e8f0;
+  min-height: 100vh;
+}
+
+/* ---- LAYOUT PRINCIPAL ---- */
+.app {
+  max-width: 900px;
+  margin: 0 auto;        /* centraliza na página */
+  padding: 2rem 1rem;
+}
+
+/* ---- CABEÇALHO ---- */
+.cabecalho {
+  text-align: center;
+  margin-bottom: 2.5rem;
+  padding: 2rem;
+  background: linear-gradient(135deg, #6366f1, #8b5cf6); /* roxo gradiente */
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(99, 102, 241, 0.3);
+}
+
+.cabecalho h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.cabecalho p {
+  margin-top: 0.4rem;
+  color: #c4b5fd;
+  font-size: 0.95rem;
+}
+
+/* ---- MENSAGEM DE FEEDBACK ---- */
+.mensagem {
+  padding: 1rem 1.5rem;
+  border-radius: 10px;
+  margin-bottom: 1.5rem;
+  font-weight: 500;
+  animation: fadeIn 0.3s ease; /* animação de entrada suave */
+}
+
+.mensagem-sucesso {
+  background: rgba(34, 197, 94, 0.15);
+  border: 1px solid #22c55e;
+  color: #86efac;
+}
+
+.mensagem-erro {
+  background: rgba(239, 68, 68, 0.15);
+  border: 1px solid #ef4444;
+  color: #fca5a5;
+}
+
+/* Animação de surgir */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---- FORMULÁRIO ---- */
+.formulario {
+  background: #1a1a2e;
+  border: 1px solid #2d2d44;
+  border-radius: 16px;
+  padding: 2rem;
+  margin-bottom: 2.5rem;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.3);
+}
+
+.formulario h2 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  color: #a5b4fc;
+}
+
+/* Agrupa label + input */
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-bottom: 1.2rem;
+}
+
+.campo label {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.campo input {
+  padding: 0.75rem 1rem;
+  background: #0f0f1a;
+  border: 1px solid #2d2d44;
+  border-radius: 8px;
+  color: #e2e8f0;
+  font-size: 1rem;
+  font-family: "Inter", sans-serif;
+  transition: border-color 0.2s; /* transição suave ao focar */
+}
+
+/* Muda a borda ao focar no input */
+.campo input:focus {
+  outline: none;
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+}
+
+/* ---- BOTÕES ---- */
+.botoes {
+  display: flex;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.btn {
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s, opacity 0.15s; /* micro-animação */
+}
+
+.btn:hover {
+  transform: translateY(-2px); /* sobe ligeiramente ao passar o mouse */
+  opacity: 0.9;
+}
+
+.btn:active {
+  transform: translateY(0); /* volta ao clicar */
+}
+
+.btn-salvar {
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  color: #fff;
+  flex: 1;
+}
+
+.btn-cancelar {
+  background: #2d2d44;
+  color: #94a3b8;
+}
+
+.btn-editar {
+  background: rgba(99, 102, 241, 0.15);
+  color: #a5b4fc;
+  border: 1px solid #6366f1;
+  padding: 0.4rem 0.8rem;
+  font-size: 0.85rem;
+}
+
+.btn-deletar {
+  background: rgba(239, 68, 68, 0.1);
+  color: #fca5a5;
+  border: 1px solid #ef4444;
+  padding: 0.4rem 0.8rem;
+  font-size: 0.85rem;
+}
+
+/* ---- SEÇÃO LISTA ---- */
+.secao-lista h2 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #a5b4fc;
+  margin-bottom: 1.2rem;
+}
+
+.carregando {
+  color: #94a3b8;
+  text-align: center;
+  padding: 2rem;
+}
+
+.lista-vazia {
+  text-align: center;
+  color: #475569;
+  padding: 3rem;
+  border: 2px dashed #2d2d44;
+  border-radius: 12px;
+}
+
+/* ---- TABELA ---- */
+.tabela-container {
+  overflow-x: auto; /* scroll horizontal em telas pequenas */
+  border-radius: 12px;
+  border: 1px solid #2d2d44;
+}
+
+.tabela {
+  width: 100%;
+  border-collapse: collapse; /* remove espaço entre bordas */
+  background: #1a1a2e;
+}
+
+.tabela thead {
+  background: #0f0f1a;
+}
+
+.tabela th {
+  padding: 1rem;
+  text-align: left;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #6366f1;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border-bottom: 1px solid #2d2d44;
+}
+
+.tabela td {
+  padding: 1rem;
+  font-size: 0.95rem;
+  border-bottom: 1px solid #1e1e30;
+  vertical-align: middle;
+}
+
+/* Linha hover — destaque ao passar o mouse */
+.tabela tbody tr:hover {
+  background: rgba(99, 102, 241, 0.05);
+  transition: background 0.2s;
+}
+
+/* Remove borda da última linha */
+.tabela tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.acoes {
+  display: flex;
+  gap: 0.5rem;
+}
+
+/* Estoque baixo fica vermelho como alerta */
+.estoque-baixo {
+  color: #f87171;
+  font-weight: 600;
+}
